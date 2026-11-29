@@ -1,0 +1,43 @@
+name: Stars badge
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Every run counts the whole history, so a newer run makes an older one useless.
+concurrency:
+  group: stars-badge
+  cancel-in-progress: true
+
+jobs:
+  stars:
+    name: Update the stars badge
+    # The template itself has no solutions and no badge.
+    if: github.event.repository.name != 'advent-of-code-kotlin-multiplatform-template' && !github.event.repository.is_template
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the whole history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The badge is the only file of the badges branch, so there are no commits on main.
+      - name: Publish the badge
+        run: |
+          stars=$(git log --format=%s | grep -cE '\bAC$' || true)
+          url="https://img.shields.io/badge/%F0%9F%8E%84AoC-%E2%AD%90${stars}-forestgreen?labelColor=darkred"
+          # The commit on badges keeps the URL of its image in the body, so a push that changes
+          # neither the count nor this URL does not need shields.io.
+          if [ "$(git log -1 --format=%b origin/badges 2>/dev/null)" = "$url" ]; then
+            echo "The badge already shows $stars."
+            exit 0
+          fi
+          curl -fsSL --retry 3 -o stars.svg "$url"
+          tree=$(printf '100644 blob %s\tstars.svg\n' "$(git hash-object -w stars.svg)" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -m "Stars: $stars" -m "$url")
+          git push --force origin "$commit:refs/heads/badges"
