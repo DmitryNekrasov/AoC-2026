@@ -1,1 +1,1 @@
-rootProject.name = "advent-of-code-kotlin-multiplatform-template"
+rootProject.name = "AoC-2026"
