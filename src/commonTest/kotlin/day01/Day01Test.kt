@@ -11,8 +11,8 @@ class Day01Test {
         val solution = Day01()
     }
 
-    private fun readInput(fileName: String): List<String> {
-        return readLines("src/commonTest/kotlin/day$DAY/$fileName")
+    private fun readInput(fileName: String): List<Int> {
+        return readLines("src/commonTest/kotlin/day$DAY/$fileName").map(String::toInt)
     }
 
     @Test
