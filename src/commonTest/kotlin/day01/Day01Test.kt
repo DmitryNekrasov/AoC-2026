@@ -19,7 +19,7 @@ class Day01Test {
     fun testPart1WithTestData() {
         val input = readInput("Day${DAY}_test01.txt")
         val result = solution.part1(input)
-        assertEquals(0, result)
+        assertEquals(186276, result)
     }
 
     @Test
