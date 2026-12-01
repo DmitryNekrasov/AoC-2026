@@ -26,7 +26,7 @@ class Day01Test {
     fun testPart1WithFullData() {
         val input = readInput("Day${DAY}.txt")
         val (ans1, _) = solution.solve(input)
-        println("result1 = $ans1")
+        println("Part 1 result = $ans1")
     }
 
     @Test
@@ -40,6 +40,6 @@ class Day01Test {
     fun testPart2WithFullData() {
         val input = readInput("Day${DAY}.txt")
         val (_, ans2) = solution.solve(input)
-        println("result2 = $ans2")
+        println("Part 2 result = $ans2")
     }
 }
