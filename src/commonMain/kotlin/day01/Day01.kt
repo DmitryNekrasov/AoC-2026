@@ -1,15 +1,13 @@
 package day01
 
-import kodvent.collections.increment
+import kodvent.collections.counts
+import kodvent.collections.kLargestBy
+import kodvent.collections.kSmallestBy
 
 class Day01 {
     fun solve(input: List<Int>): List<Int> {
-        val counts = HashMap<Int, Int>()
-        for (item in input) {
-            counts.increment(item)
-        }
-        val sorted = counts.entries.sortedBy { it.value }
-        return listOf(sorted.takeLast(3), sorted.take(3))
+        val counts = input.counts().entries
+        return listOf(counts.kLargestBy(3) { it.value }, counts.kSmallestBy(3) { it.value })
             .map { it.fold(1) { acc, entry -> acc * entry.key } }
     }
 }
