@@ -11,15 +11,15 @@ class Day02Test {
         val solution = Day02()
     }
 
-    private fun readInput(fileName: String): List<String> {
-        return readLines("src/commonTest/kotlin/day$DAY/$fileName")
+    private fun readInput(fileName: String): String {
+        return readLines("src/commonTest/kotlin/day$DAY/$fileName")[0]
     }
 
     @Test
     fun testPart1WithTestData() {
         val input = readInput("Day${DAY}_test01.txt")
         val result = solution.part1(input)
-        assertEquals(0, result)
+        assertEquals(16, result)
     }
 
     @Test
