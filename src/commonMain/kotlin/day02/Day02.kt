@@ -13,6 +13,7 @@ class Day02 {
     }
 
     fun part2(program: String): Int {
-        return program.length * 10
+        val priority = mapOf('r' to 0, 'v' to 1, 'b' to 2, 'g' to 3, 'y' to 4, 'o' to 5)
+        return part1(program.toCharArray().sortedBy { priority[it]!! }.joinToString(""))
     }
 }
