@@ -1,6 +1,7 @@
 package day03
 
 import kodvent.grid.Grid
+import kodvent.grid.Position
 
 class Day03 {
     fun part1(grid: Grid<Char>): Int {
@@ -30,13 +31,9 @@ class Day03 {
                             if (grid[x2, y2] == '#') {
                                 val dx = x2 - x1
                                 val dy = y2 - y1
-                                val x3 = x2 - dy
-                                val y3 = y2 + dx
-                                val x4 = x1 - dy
-                                val y4 = y1 + dx
-                                if (x3 >= 0 && y3 < grid.height && grid[x3, y3] == '#' &&
-                                    x4 >= 0 && y4 < grid.height && grid[x4, y4] == '#'
-                                ) {
+                                val p3 = Position(x2 - dy, y2 + dx)
+                                val p4 = Position(x1 - dy, y1 + dx)
+                                if (p3 in grid && grid[p3] == '#' && p4 in grid && grid[p4] == '#') {
                                     ans++
                                 }
                             }
