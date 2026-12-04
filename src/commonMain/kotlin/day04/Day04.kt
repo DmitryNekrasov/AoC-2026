@@ -21,6 +21,6 @@ class Day04 {
     }
 
     fun part2(input: List<String>): Int {
-        return input.size * 10
+        return minInstruction(input.joinToString(""))
     }
 }
