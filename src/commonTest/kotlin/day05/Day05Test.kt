@@ -1,6 +1,5 @@
 package day05
 
-import readLines
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
