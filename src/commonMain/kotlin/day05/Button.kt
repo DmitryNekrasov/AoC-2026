@@ -1,11 +1,11 @@
 package day05
 
 sealed interface Button {
-    fun push(display: Long): Long
+    fun push(display: Int): Int
 }
 
 class Number(val value: Int) : Button {
-    override fun push(display: Long): Long {
+    override fun push(display: Int): Int {
         return display * 10 + value
     }
 
@@ -15,7 +15,7 @@ class Number(val value: Int) : Button {
 }
 
 class Multiply(val value: Int) : Button {
-    override fun push(display: Long): Long {
+    override fun push(display: Int): Int {
         return display * value
     }
 
@@ -25,7 +25,7 @@ class Multiply(val value: Int) : Button {
 }
 
 class Divide(val value: Int) : Button {
-    override fun push(display: Long): Long {
+    override fun push(display: Int): Int {
         return display / value
     }
 
@@ -35,16 +35,16 @@ class Divide(val value: Int) : Button {
 }
 
 class Replace(val from: Int, val to: Int) : Button {
-    override fun push(display: Long): Long {
-        if (display == 0L && from == 0) return to.toLong()
+    override fun push(display: Int): Int {
+        if (display == 0 && from == 0) return to
         var current = display
         val digits = mutableListOf<Int>()
         while (current > 0) {
-            val digit = (current % 10).toInt()
+            val digit = (current % 10)
             digits.add(if (digit == from) to else digit)
             current /= 10
         }
-        var result = 0L
+        var result = 0
         for (digit in digits.asReversed()) {
             result = result * 10 + digit
         }
@@ -57,7 +57,7 @@ class Replace(val from: Int, val to: Int) : Button {
 }
 
 object Backspace : Button {
-    override fun push(display: Long): Long {
+    override fun push(display: Int): Int {
         return display / 10
     }
 
@@ -67,8 +67,8 @@ object Backspace : Button {
 }
 
 object Oct : Button {
-    override fun push(display: Long): Long {
-        return display.toString(8).toLong()
+    override fun push(display: Int): Int {
+        return display.toString(8).toInt()
     }
 
     override fun toString(): String {

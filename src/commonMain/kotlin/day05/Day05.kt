@@ -1,10 +1,10 @@
 package day05
 
 class Day05 {
-    fun part1(buttons: List<Button>): Long {
-        val results = mutableSetOf<Long>()
+    fun part1(buttons: List<Button>): Int {
+        val results = mutableSetOf<Int>()
 
-        fun backtrack(index: Int, pushed: MutableList<Button>, display: Long) {
+        fun backtrack(index: Int, pushed: MutableList<Button>, display: Int) {
             results.add(display)
             if (index == buttons.size || pushed.size == 3) return
             pushed.add(buttons[index])
@@ -13,15 +13,15 @@ class Day05 {
             backtrack(index + 1, pushed, display)
         }
 
-        backtrack(0, mutableListOf(), 0L)
+        backtrack(0, mutableListOf(), 0)
 
         return results.sum()
     }
 
-    fun part2(buttons: List<Button>): Long {
-        val results = mutableSetOf<Long>()
+    fun part2(buttons: List<Button>): Int {
+        val results = mutableSetOf<Int>()
 
-        fun backtrack(index: Int, pushed: MutableList<Button>, display: Long) {
+        fun backtrack(index: Int, pushed: MutableList<Button>, display: Int) {
             results.add(display)
             if (index == buttons.size) return
             pushed.add(buttons[index])
@@ -33,7 +33,7 @@ class Day05 {
             backtrack(index + 1, pushed, display)
         }
 
-        backtrack(0, mutableListOf(), 0L)
+        backtrack(0, mutableListOf(), 0)
 
         return results.sum()
     }
