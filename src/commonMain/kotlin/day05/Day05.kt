@@ -7,8 +7,7 @@ class Day05 {
         fun backtrack(index: Int, pushedCount: Int, display: Int) {
             results.add(display)
             if (index == buttons.size || pushedCount == 3) return
-            val displayAfterPush = buttons[index].push(display)
-            backtrack(0, pushedCount + 1, displayAfterPush)
+            backtrack(0, pushedCount + 1, buttons[index].push(display))
             backtrack(index + 1, pushedCount, display)
         }
 
