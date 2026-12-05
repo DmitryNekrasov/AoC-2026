@@ -1,14 +1,14 @@
 # Day 5: Rhythmic Factory
 
 ## Intuition
-With a limit of 3 presses, a value that is seen again with fewer presses can still lead to new numbers, so Part 1 cannot skip seen values and tries all $1 + b + b^2 + b^3$ sequences for $b$ buttons. Without the limit, the state is only the displayed value, and with at most 4 digits there are $10^4$ of them, so Part 2 expands each value once.
+The value on the screen is the whole state, so the buttons make a graph over numbers, and breadth-first search finds the fewest presses for each of them. Part 1 asks for the numbers at most 3 presses away, and in Part 2 the limit of 4 digits leaves at most $10^4$ numbers, so the search can visit all of them.
 
 ## Approach
-Each button is a class of the sealed interface `Button` with a `push` method that returns the new value. For example, `Number` computes `display * 10 + value`, which gives `value` when the screen shows 0, and `Oct` reads `display.toString(8)` as a decimal number. Part 1 runs `backtrack` over all sequences of at most 3 presses and sums `results`, the set of values it sees. Part 2 has a copy of `backtrack` without the press limit, which skips a push that gives more than 4 digits or a value already in `results`.
+`String.push` reads the label of a button and returns the new value: `[A]` and `[A->B]` work on the decimal string, so `"$display$label"` gives A on a screen that shows 0, `[oct]` reads `toString(8)` as a decimal number, and `[bksp]` divides by 10. Part 1 calls kodvent's `bfs` from 0 with `maxDistance = 3`, which also ends the search although the numbers have no end, and sums the keys of the map. Part 2 calls `bfs` without a bound and drops every push that gives more than 4 digits, since such a press does nothing.
 
 ## Complexity
 - Time complexity:
   $O(b^3)$ for Part 1 and $O(V b)$ for Part 2, for $b$ buttons and $V \le 10^4$ reachable values.
 
 - Space complexity:
-  $O(b^3)$ for Part 1. $O(V b)$ for Part 2, because in the worst case every value on the current path keeps up to $b$ calls of `backtrack` on the stack.
+  $O(b^3)$ for Part 1 and $O(V + b)$ for Part 2.
