@@ -18,7 +18,7 @@ class Day05 {
         return results.sum()
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size * 10
+    fun part2(buttons: List<Button>): Long {
+        return buttons.size * 10L
     }
 }

@@ -11,52 +11,48 @@ class Day05Test {
         val solution = Day05()
     }
 
-    private fun readInput(fileName: String): List<String> {
-        return readLines("src/commonTest/kotlin/day$DAY/$fileName")
-    }
+    private val testData = listOf(
+        Number(9),
+        Multiply(9),
+        Divide(2),
+        Replace(1, 9),
+        Oct,
+        Backspace
+    )
+
+    private val fullDada = listOf(
+        Multiply(5),
+        Number(6),
+        Replace(0, 9),
+        Divide(3),
+        Replace(1, 9),
+        Backspace,
+        Oct,
+        Multiply(6),
+        Number(7)
+    )
 
     @Test
     fun testPart1WithTestData() {
-        val buttons = listOf(
-            Number(9),
-            Multiply(9),
-            Divide(2),
-            Replace(1, 9),
-            Oct,
-            Backspace
-        )
-        val result = solution.part1(buttons)
+        val result = solution.part1(testData)
         assertEquals(4268, result)
     }
 
     @Test
     fun testPart1WithFullData() {
-        val buttons = listOf(
-            Multiply(5),
-            Number(6),
-            Replace(0, 9),
-            Divide(3),
-            Replace(1, 9),
-            Backspace,
-            Oct,
-            Multiply(6),
-            Number(7)
-        )
-        val result = solution.part1(buttons)
+        val result = solution.part1(fullDada)
         println("Part 1 result = $result")
     }
 
     @Test
     fun testPart2WithTestData() {
-        val input = readInput("Day${DAY}_test01.txt")
-        val result = solution.part2(input)
-        assertEquals(0, result)
+        val result = solution.part2(testData)
+        assertEquals(35332647, result)
     }
 
     @Test
     fun testPart2WithFullData() {
-        val input = readInput("Day${DAY}.txt")
-        val result = solution.part2(input)
+        val result = solution.part2(fullDada)
         println("Part 2 result = $result")
     }
 }
