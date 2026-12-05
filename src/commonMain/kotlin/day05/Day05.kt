@@ -4,16 +4,15 @@ class Day05 {
     fun part1(buttons: List<Button>): Int {
         val results = mutableSetOf<Int>()
 
-        fun backtrack(index: Int, pushed: MutableList<Button>, display: Int) {
+        fun backtrack(index: Int, pushedCount: Int, display: Int) {
             results.add(display)
-            if (index == buttons.size || pushed.size == 3) return
-            pushed.add(buttons[index])
-            backtrack(0, pushed, pushed.last().push(display))
-            pushed.removeLast()
-            backtrack(index + 1, pushed, display)
+            if (index == buttons.size || pushedCount == 3) return
+            val displayAfterPush = buttons[index].push(display)
+            backtrack(0, pushedCount + 1, displayAfterPush)
+            backtrack(index + 1, pushedCount, display)
         }
 
-        backtrack(0, mutableListOf(), 0)
+        backtrack(0, 0, 0)
 
         return results.sum()
     }
@@ -21,19 +20,17 @@ class Day05 {
     fun part2(buttons: List<Button>): Int {
         val results = mutableSetOf<Int>()
 
-        fun backtrack(index: Int, pushed: MutableList<Button>, display: Int) {
+        fun backtrack(index: Int, display: Int) {
             results.add(display)
             if (index == buttons.size) return
-            pushed.add(buttons[index])
-            val displayAfterPush = pushed.last().push(display)
+            val displayAfterPush = buttons[index].push(display)
             if (displayAfterPush < 10_000L && displayAfterPush !in results) {
-                backtrack(0, pushed, pushed.last().push(display))
+                backtrack(0, displayAfterPush)
             }
-            pushed.removeLast()
-            backtrack(index + 1, pushed, display)
+            backtrack(index + 1, display)
         }
 
-        backtrack(0, mutableListOf(), 0)
+        backtrack(0, 0)
 
         return results.sum()
     }
