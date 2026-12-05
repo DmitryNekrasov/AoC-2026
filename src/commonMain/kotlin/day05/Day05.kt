@@ -1,36 +1,23 @@
 package day05
 
+import kodvent.graph.bfs
+
 class Day05 {
-    fun part1(buttons: List<Button>): Int {
-        val results = mutableSetOf<Int>()
+    fun part1(buttons: List<String>): Int =
+        bfs(0, maxDistance = 3) { display -> buttons.map { it.push(display) } }.keys.sum()
 
-        fun backtrack(index: Int, pushedCount: Int, display: Int) {
-            results.add(display)
-            if (index == buttons.size || pushedCount == 3) return
-            backtrack(0, pushedCount + 1, buttons[index].push(display))
-            backtrack(index + 1, pushedCount, display)
+    fun part2(buttons: List<String>): Int =
+        bfs(0) { display -> buttons.map { it.push(display) }.filter { it < 10_000 } }.keys.sum()
+
+    private fun String.push(display: Int): Int {
+        val label = removeSurrounding("[", "]")
+        return when {
+            label == "oct" -> display.toString(8).toInt()
+            label == "bksp" -> display / 10
+            label.startsWith('*') -> display * label.drop(1).toInt()
+            label.startsWith('/') -> display / label.drop(1).toInt()
+            "->" in label -> label.split("->").let { (from, to) -> "$display".replace(from, to).toInt() }
+            else -> "$display$label".toInt()
         }
-
-        backtrack(0, 0, 0)
-
-        return results.sum()
-    }
-
-    fun part2(buttons: List<Button>): Int {
-        val results = mutableSetOf<Int>()
-
-        fun backtrack(index: Int, display: Int) {
-            results.add(display)
-            if (index == buttons.size) return
-            val displayAfterPush = buttons[index].push(display)
-            if (displayAfterPush < 10_000L && displayAfterPush !in results) {
-                backtrack(0, displayAfterPush)
-            }
-            backtrack(index + 1, display)
-        }
-
-        backtrack(0, 0)
-
-        return results.sum()
     }
 }

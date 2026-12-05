@@ -10,26 +10,9 @@ class Day05Test {
         val solution = Day05()
     }
 
-    private val testData = listOf(
-        Number(9),
-        Multiply(9),
-        Divide(2),
-        Replace(1, 9),
-        Oct,
-        Backspace
-    )
+    private val testData = listOf("[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]")
 
-    private val fullDada = listOf(
-        Multiply(5),
-        Number(6),
-        Replace(0, 9),
-        Divide(3),
-        Replace(1, 9),
-        Backspace,
-        Oct,
-        Multiply(6),
-        Number(7)
-    )
+    private val fullDada = listOf("[*5]", "[6]", "[0->9]", "[/3]", "[1->9]", "[bksp]", "[oct]", "[*6]", "[7]")
 
     @Test
     fun testPart1WithTestData() {
