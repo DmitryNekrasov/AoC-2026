@@ -39,6 +39,26 @@ class Day06 {
         return graph
     }
 
+    private fun findShift(
+        candidates: List<List<Pair<Int, Int>>>,
+        originalPositions: List<Pair<Int, Int>>,
+    ): Pair<Int, Int> {
+        val (firstX, firstY) = originalPositions.first()
+        val shifts = HashSet<Pair<Int, Int>>()
+        for ((x, y) in candidates.first()) {
+            val dx = firstX - x
+            val dy = firstY - y
+            val fitsAll = candidates.indices.all { i ->
+                val (originalX, originalY) = originalPositions[i]
+                (originalX - dx to originalY - dy) in candidates[i]
+            }
+            if (fitsAll) {
+                shifts += dx to dy
+            }
+        }
+        return shifts.single()
+    }
+
     fun part1(input: List<List<Int>>): Int {
         val graph = input.getGraph()
         val perimeter = LinkedHashSet<Int>()
@@ -61,24 +81,13 @@ class Day06 {
         return graph.keys.single()
     }
 
-    fun part2(input: List<List<Int>>): Int {
+    private fun calculateCandidates(input: List<List<Int>>, key: Int): List<Pair<Int, Int>> {
         val graph = input.getGraph()
         val perimeter = LinkedHashSet<Int>()
-
-        fun markPerimeter(from: Int) {
-            if (graph[from]!!.size == 4) return
-            perimeter.add(from)
-            for (to in graph[from]!!) {
-                if (to !in perimeter) {
-                    markPerimeter(to)
-                }
-            }
-        }
 
         val width = sqrt(graph.size.toDouble()).toInt()
         repeat(width / 2) { level ->
             perimeter.clear()
-            val key = 2026
             var levelOfKey = -1
 
 
@@ -98,9 +107,6 @@ class Day06 {
             val start = graph.getStart()
             markPerimeter(start)
             if (levelOfKey == level) {
-                println("LEVEL: $level")
-                println("perimeter = $perimeter")
-
                 val quarter = perimeter.size / 4
                 val lists = List(4) { mutableListOf<Int>() }
                 for ((i, value) in perimeter.withIndex()) {
@@ -111,7 +117,6 @@ class Day06 {
                     val index = list.indexOf(key)
                     if (index != -1) {
                         flatIndex = index
-                        println(list)
                         break
                     }
                 }
@@ -120,22 +125,29 @@ class Day06 {
                 val x2 = level + oppositeIndex
                 val y1 = level + flatIndex
                 val y2 = level + oppositeIndex
-                println("x1 = $x1, x2 = $x2, y1 = $y1, y2 = $y2")
 
                 val oppositeLevel = width - 1 - level
                 val candidates = listOf(
                     x1 to level, x2 to level, x1 to oppositeLevel, x2 to oppositeLevel,
                     level to y1, level to y2, oppositeLevel to y1, oppositeLevel to y2
                 )
-                println(candidates)
 
-//                println("flatIndex = $flatIndex")
-//                println("oppositeIndex = $oppositeIndex")
+                return candidates
             }
 
             graph.removePerimeter(perimeter)
         }
+        error("Should not reach here")
+    }
 
-        return input.size * 10
+    fun part2(input: List<List<Int>>): List<String> {
+        val shift = findShift(
+            listOf(1, 2, 3).map { calculateCandidates(input, key = it) },
+            listOf(47 to 30, 29 to 59, 56 to 35),
+        )
+        val (dx, dy) = shift
+        val candidates = calculateCandidates(input, 2026)
+        val shiftedCandidates = candidates.map { (x, y) -> x + dx to y + dy }
+        return shiftedCandidates.map { (x, y) -> "($x,$y)" }
     }
 }
