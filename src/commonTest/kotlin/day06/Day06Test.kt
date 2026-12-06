@@ -1,5 +1,6 @@
 package day06
 
+import kodvent.input.ints
 import readLines
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -11,15 +12,15 @@ class Day06Test {
         val solution = Day06()
     }
 
-    private fun readInput(fileName: String): List<String> {
-        return readLines("src/commonTest/kotlin/day$DAY/$fileName")
+    private fun readInput(fileName: String): List<List<Int>> {
+        return readLines("src/commonTest/kotlin/day$DAY/$fileName").map(String::ints)
     }
 
     @Test
     fun testPart1WithTestData() {
         val input = readInput("Day${DAY}_test01.txt")
         val result = solution.part1(input)
-        assertEquals(0, result)
+        assertEquals(6, result)
     }
 
     @Test
