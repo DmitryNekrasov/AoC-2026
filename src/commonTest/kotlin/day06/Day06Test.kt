@@ -43,5 +43,6 @@ class Day06Test {
         val input = readInput("Day${DAY}.txt")
         val result = solution.part2(input)
         println("Part 2 result = $result")
+        println("ans is = ${result[4]}")
     }
 }
