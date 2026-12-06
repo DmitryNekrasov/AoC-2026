@@ -28,6 +28,7 @@ class Day06Test {
         val input = readInput("Day${DAY}.txt")
         val result = solution.part1(input)
         println("Part 1 result = $result")
+        assertEquals(987, result)
     }
 
     @Test

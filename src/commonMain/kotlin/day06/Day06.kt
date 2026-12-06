@@ -5,7 +5,7 @@ import kotlin.math.sqrt
 class Day06 {
     private fun HashMap<Int, MutableSet<Int>>.getStart(): Int {
         for ((start, set) in this) {
-            if (set.size < 4) {
+            if (set.size == 2) {
                 return start
             }
         }
@@ -26,9 +26,9 @@ class Day06 {
         }
     }
 
-    fun part1(input: List<List<Int>>): Int {
+    private fun List<List<Int>>.getGraph(): HashMap<Int, MutableSet<Int>> {
         val graph = HashMap<Int, MutableSet<Int>>()
-        for (line in input) {
+        for (line in this) {
             val from = line.first()
             for (i in 1..line.lastIndex) {
                 val to = line[i]
@@ -36,7 +36,11 @@ class Day06 {
                 graph.getOrPut(to) { mutableSetOf() }.add(from)
             }
         }
+        return graph
+    }
 
+    fun part1(input: List<List<Int>>): Int {
+        val graph = input.getGraph()
         val perimeter = HashSet<Int>()
 
         fun markPerimeter(from: Int) {
@@ -54,7 +58,6 @@ class Day06 {
             markPerimeter(graph.getStart())
             graph.removePerimeter(perimeter)
         }
-
         return graph.keys.single()
     }
 
