@@ -4,11 +4,11 @@ import kodvent.grid.Position
 import kodvent.input.ints
 
 class Day07 {
-    fun part1(input: List<String>): Position {
+    fun solve(input: List<String>, needle: String): Position {
         val known = HashMap<String, Position>()
         val unknown = input.toMutableSet()
 
-        while ("SHOVEL" !in known) {
+        while (needle !in known) {
             for (line in unknown.toList()) {
                 if ("is at" in line) {
                     val id = line.split(" ")[0]
@@ -33,10 +33,6 @@ class Day07 {
             }
         }
 
-        return known["SHOVEL"]!!
-    }
-
-    fun part2(input: List<String>): Int {
-        return input.size * 10
+        return known[needle]!!
     }
 }
