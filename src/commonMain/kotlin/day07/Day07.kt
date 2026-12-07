@@ -2,37 +2,53 @@ package day07
 
 import kodvent.grid.Position
 import kodvent.input.ints
+import kotlin.math.roundToInt
 
 class Day07 {
-    fun solve(input: List<String>, needle: String): Position {
-        val known = HashMap<String, Position>()
-        val unknown = input.toMutableSet()
+    data class Vec(val x: Double, val y: Double) {
+        operator fun plus(o: Vec) = Vec(x + o.x, y + o.y)
+        operator fun times(n: Double) = Vec(x * n, y * n)
+    }
 
-        while (needle !in known) {
-            for (line in unknown.toList()) {
-                if ("is at" in line) {
-                    val id = line.split(" ")[0]
-                    val (x, y) = line.ints()
-                    known[id] = Position(x, y)
-                    unknown.remove(line)
-                } else if ("from" in line) {
-                    val (id, fromId) = line.split(" ").let { it.first() to it.last() }
-                    if (fromId in known) {
-                        val (dx, dy) = line.ints()
-                        known[id] = known[fromId]!! + Position(dx, dy)
-                        unknown.remove(line)
-                    }
-                } else {
-                    val (id, left, right) = line.split(" ").let { listOf(it.first(), it[it.lastIndex - 2], it.last()) }
-                    if (left in known && right in known) {
-                        val posX2 = known[left]!! + known[right]!!
-                        known[id] = Position(posX2.x / 2, posX2.y / 2)
-                        unknown.remove(line)
-                    }
-                }
+    data class Formula(val shift: Vec, val points: Map<String, Double>) {
+        operator fun plus(o: Formula): Formula {
+            val sum = points.toMutableMap()
+            for ((name, k) in o.points) {
+                sum[name] = (sum[name] ?: 0.0) + k
             }
+            sum.values.removeAll { it == 0.0 }
+            return Formula(shift + o.shift, sum)
         }
 
-        return known[needle]!!
+        operator fun times(n: Double) = Formula(shift * n, points.mapValues { it.value * n })
+        operator fun minus(o: Formula) = this + o * -1.0
+    }
+
+    fun number(x: Int, y: Int) = Formula(Vec(x.toDouble(), y.toDouble()), emptyMap())
+
+    fun unknown(name: String) = Formula(Vec(0.0, 0.0), mapOf(name to 1.0))
+
+    fun solve(input: List<String>, needle: String): Position {
+        val formulas = HashMap<String, Formula>()
+        fun point(name: String) = formulas[name] ?: unknown(name)
+        for (line in input) {
+            val words = line.split(" ")
+            val ints = line.ints()
+            val equation = when {
+                "is at" in line -> point(words[0]) - number(ints[0], ints[1])
+                "from" in line -> point(words[0]) - point(words[4]) - number(ints[0], ints[1])
+                else -> point(words[0]) * 2.0 - point(words[3]) - point(words[5])
+            }
+            val (p, k) = equation.points.entries.firstOrNull() ?: continue
+            val formulaOfP = (equation - unknown(p) * k) * (-1 / k)
+            for (entry in formulas) {
+                val f = entry.value
+                val kInF = f.points[p] ?: continue
+                entry.setValue(f - unknown(p) * kInF + formulaOfP * kInF)
+            }
+            formulas[p] = formulaOfP
+        }
+        val answer = formulas.getValue(needle)
+        return Position(answer.shift.x.roundToInt(), answer.shift.y.roundToInt())
     }
 }
