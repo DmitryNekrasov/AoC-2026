@@ -1,5 +1,6 @@
 package day07
 
+import kodvent.grid.Position
 import readLines
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,7 +20,7 @@ class Day07Test {
     fun testPart1WithTestData() {
         val input = readInput("Day${DAY}_test01.txt")
         val result = solution.part1(input)
-        assertEquals(0, result)
+        assertEquals(Position(10185, 13797), result)
     }
 
     @Test
