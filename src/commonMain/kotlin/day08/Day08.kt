@@ -16,6 +16,20 @@ class Day08 {
     }
 
     fun part2(seed: String, start: Int, length: Int): String {
-        return seed
+        val first = start + 100_000_000_000_000L
+        return buildString {
+            repeat(length) { i -> append(letterAt(seed, first + i)) }
+        }
+    }
+
+    fun letterAt(seed: String, p: Long): Char {
+        if (p <= seed.length) return seed[(p - 1).toInt()]
+        var q = p - seed.length
+        var n = 1L
+        while (q > n) {
+            q -= n
+            n++
+        }
+        return letterAt(seed, 2 * n - q)
     }
 }
