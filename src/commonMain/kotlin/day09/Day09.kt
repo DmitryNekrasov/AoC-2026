@@ -49,47 +49,73 @@ class Day09 {
         return result
     }
 
+    private fun Grid<Char>.fourNeighbours(position: Position): List<Char> = listOf(
+        getOrDefault(position + Position(-1, 0), OBSTRUCTION),
+        getOrDefault(position + Position(1, 0), OBSTRUCTION),
+        getOrDefault(position + Position(0, -1), OBSTRUCTION),
+        getOrDefault(position + Position(0, 1), OBSTRUCTION)
+    )
+
+    private fun Grid<Char>.uniquelyDefinesHorizontalPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return left.hasRightConnector() && right.hasLeftConnector() ||
+                top != DAMAGED_TRACE && !top.hasBottomConnector() &&
+                bottom != DAMAGED_TRACE && !bottom.hasTopConnector()
+    }
+
+    private fun Grid<Char>.uniquelyDefinesVerticalPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return top.hasBottomConnector() && bottom.hasTopConnector() ||
+                left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                right != DAMAGED_TRACE && !right.hasLeftConnector()
+    }
+
+    private fun Grid<Char>.uniquelyDefinesRightBottomPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return left.hasRightConnector() && top.hasBottomConnector() ||
+                right != DAMAGED_TRACE && !right.hasLeftConnector() &&
+                bottom != DAMAGED_TRACE && !bottom.hasTopConnector()
+    }
+
+    private fun Grid<Char>.uniquelyDefinesRightTopPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return left.hasRightConnector() && bottom.hasTopConnector() ||
+                right != DAMAGED_TRACE && !right.hasLeftConnector() &&
+                top != DAMAGED_TRACE && !top.hasBottomConnector()
+    }
+
+    private fun Grid<Char>.uniquelyDefinesLeftBottomPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return right.hasLeftConnector() && top.hasBottomConnector() ||
+                left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                bottom != DAMAGED_TRACE && !bottom.hasTopConnector()
+    }
+
+    private fun Grid<Char>.uniquelyDefinesLeftTopPipe(position: Position): Boolean {
+        val (left, right, top, bottom) = fourNeighbours(position)
+        return right.hasLeftConnector() && bottom.hasTopConnector() ||
+                left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                top != DAMAGED_TRACE && !top.hasBottomConnector()
+    }
+
     private fun Grid<Char>.fillGridUniquely(): MutableGrid<Char> {
         val grid = toMutableGrid()
         do {
             var modified = false
             for (x in 0..<grid.width) {
                 for (y in 0..<grid.height) {
-                    if (grid[x, y] == '.') {
-                        val left = grid.getOrDefault(Position(x - 1, y), OBSTRUCTION)
-                        val right = grid.getOrDefault(Position(x + 1, y), OBSTRUCTION)
-                        val top = grid.getOrDefault(Position(x, y - 1), OBSTRUCTION)
-                        val bottom = grid.getOrDefault(Position(x, y + 1), OBSTRUCTION)
-
+                    val position = Position(x, y)
+                    if (grid[position] == '.') {
                         var currentModified = true
                         when {
-                            left.hasRightConnector() && right.hasLeftConnector() ||
-                                    top != DAMAGED_TRACE && !top.hasBottomConnector() &&
-                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = '-'
-
-                            top.hasBottomConnector() && bottom.hasTopConnector() ||
-                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
-                                    right != DAMAGED_TRACE && !right.hasLeftConnector() -> grid[x, y] = '|'
-
-                            left.hasRightConnector() && top.hasBottomConnector() ||
-                                    right != DAMAGED_TRACE && !right.hasLeftConnector() &&
-                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = 'J'
-
-                            left.hasRightConnector() && bottom.hasTopConnector() ||
-                                    right != DAMAGED_TRACE && !right.hasLeftConnector() &&
-                                    top != DAMAGED_TRACE && !top.hasBottomConnector() -> grid[x, y] = '7'
-
-                            right.hasLeftConnector() && top.hasBottomConnector() ||
-                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
-                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = 'L'
-
-                            right.hasLeftConnector() && bottom.hasTopConnector() ||
-                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
-                                    top != DAMAGED_TRACE && !top.hasBottomConnector() -> grid[x, y] = 'F'
-
+                            grid.uniquelyDefinesHorizontalPipe(position) -> grid[x, y] = '-'
+                            grid.uniquelyDefinesVerticalPipe(position) -> grid[x, y] = '|'
+                            grid.uniquelyDefinesRightBottomPipe(position) -> grid[x, y] = 'J'
+                            grid.uniquelyDefinesRightTopPipe(position) -> grid[x, y] = '7'
+                            grid.uniquelyDefinesLeftBottomPipe(position) -> grid[x, y] = 'L'
+                            grid.uniquelyDefinesLeftTopPipe(position) -> grid[x, y] = 'F'
                             else -> currentModified = false
                         }
-
                         modified = modified || currentModified
                     }
                 }
@@ -103,8 +129,24 @@ class Day09 {
         return grid.calculateTime()
     }
 
-    fun part2(grid: Grid<Char>): Long {
-        return grid.height.toLong()
+    fun part2(inputGrid: Grid<Char>): Long {
+        val grid = inputGrid.fillGridUniquely()
+
+        fun dfs(from: Position) {
+            if (from !in grid || grid[from] != DAMAGED_TRACE) return
+
+        }
+
+        for (x in 0..<grid.width) {
+            for (y in 0..<grid.height) {
+                val position = Position(x, y)
+                if (grid[position] == '.') {
+                    dfs(position)
+                }
+            }
+        }
+
+        return grid.calculateTime()
     }
 
     companion object {
