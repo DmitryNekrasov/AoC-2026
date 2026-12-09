@@ -5,36 +5,26 @@ import kodvent.grid.Position
 import kodvent.grid.toMutableGrid
 
 class Day09 {
-    private fun Char.hasRightConnector(): Boolean {
-        return when (this) {
-            '-', 'F', 'L' -> true
-            else -> false
-        }
+    private fun Char.hasRightConnector(): Boolean = when (this) {
+        '-', 'F', 'L' -> true
+        else -> false
     }
 
-    private fun Char.hasLeftConnector(): Boolean {
-        return when (this) {
-            '-', '7', 'J' -> true
-            else -> false
-        }
+    private fun Char.hasLeftConnector(): Boolean = when (this) {
+        '-', '7', 'J' -> true
+        else -> false
     }
 
-    private fun Char.hasTopConnector(): Boolean {
-        return when (this) {
-            '|', 'L', 'J' -> true
-            else -> false
-        }
+
+    private fun Char.hasTopConnector(): Boolean = when (this) {
+        '|', 'L', 'J' -> true
+        else -> false
     }
 
-    private fun Char.hasBottomConnector(): Boolean {
-        return when (this) {
-            '|', 'F', '7' -> true
-            else -> false
-        }
-    }
 
-    private fun Char.isObstruction(): Boolean {
-        return this == OBSTRUCTION
+    private fun Char.hasBottomConnector(): Boolean = when (this) {
+        '|', 'F', '7' -> true
+        else -> false
     }
 
     fun part1(inputGrid: Grid<Char>): Long {
@@ -52,28 +42,28 @@ class Day09 {
                         var currentModified = true
                         when {
                             left.hasRightConnector() && right.hasLeftConnector() ||
-                                    top != '.' && !top.hasBottomConnector() &&
-                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = '-'
+                                    top != DAMAGED_TRACE && !top.hasBottomConnector() &&
+                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = '-'
 
                             top.hasBottomConnector() && bottom.hasTopConnector() ||
-                                    left != '.' && !left.hasRightConnector() &&
-                                    right != '.' && !right.hasLeftConnector() -> grid[x, y] = '|'
+                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                                    right != DAMAGED_TRACE && !right.hasLeftConnector() -> grid[x, y] = '|'
 
                             left.hasRightConnector() && top.hasBottomConnector() ||
-                                    right != '.' && !right.hasLeftConnector() &&
-                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = 'J'
+                                    right != DAMAGED_TRACE && !right.hasLeftConnector() &&
+                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = 'J'
 
                             left.hasRightConnector() && bottom.hasTopConnector() ||
-                                    right != '.' && !right.hasLeftConnector() &&
-                                    top != '.' && !top.hasBottomConnector() -> grid[x, y] = '7'
+                                    right != DAMAGED_TRACE && !right.hasLeftConnector() &&
+                                    top != DAMAGED_TRACE && !top.hasBottomConnector() -> grid[x, y] = '7'
 
                             right.hasLeftConnector() && top.hasBottomConnector() ||
-                                    left != '.' && !left.hasRightConnector() &&
-                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = 'L'
+                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                                    bottom != DAMAGED_TRACE && !bottom.hasTopConnector() -> grid[x, y] = 'L'
 
                             right.hasLeftConnector() && bottom.hasTopConnector() ||
-                                    left != '.' && !left.hasRightConnector() &&
-                                    top != '.' && !top.hasBottomConnector() -> grid[x, y] = 'F'
+                                    left != DAMAGED_TRACE && !left.hasRightConnector() &&
+                                    top != DAMAGED_TRACE && !top.hasBottomConnector() -> grid[x, y] = 'F'
 
                             else -> currentModified = false
                         }
@@ -85,6 +75,7 @@ class Day09 {
         } while (modified)
 
         println(grid)
+
         return grid.width.toLong()
     }
 
@@ -94,5 +85,6 @@ class Day09 {
 
     companion object {
         const val OBSTRUCTION = '#'
+        const val DAMAGED_TRACE = '.'
     }
 }
