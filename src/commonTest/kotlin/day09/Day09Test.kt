@@ -44,5 +44,6 @@ class Day09Test {
         val grid = readInput("Day${DAY}.txt")
         val result = solution.part2(grid)
         println("Part 2 result = $result")
+        assertEquals(8670422589L, result)
     }
 }
