@@ -27,6 +27,27 @@ class Day09 {
         else -> false
     }
 
+    private val Char.cost: Long
+        get() = when (this) {
+            '|' -> 2L
+            '-' -> 3L
+            'F' -> 5L
+            '7' -> 7L
+            'L' -> 11L
+            'J' -> 13L
+            else -> 0L
+        }
+
+    private fun Grid<Char>.calculateTime(): Long {
+        var result = 0L
+        for (x in 0..<width) {
+            for (y in 0..<height) {
+                result += get(x, y).cost * (1 + y + 1000 * x)
+            }
+        }
+        return result
+    }
+
     fun part1(inputGrid: Grid<Char>): Long {
         val grid = inputGrid.toMutableGrid()
         do {
@@ -74,9 +95,7 @@ class Day09 {
             }
         } while (modified)
 
-        println(grid)
-
-        return grid.width.toLong()
+        return grid.calculateTime()
     }
 
     fun part2(grid: Grid<Char>): Long {
