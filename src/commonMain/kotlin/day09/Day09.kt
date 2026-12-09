@@ -2,16 +2,8 @@ package day09
 
 import kodvent.datastructures.DisjointSetUnion
 import kodvent.datastructures.Enumerator
-import kodvent.grid.Direction
-import kodvent.grid.Direction.DOWN
-import kodvent.grid.Direction.LEFT
-import kodvent.grid.Direction.RIGHT
-import kodvent.grid.Direction.UP
-import kodvent.grid.Grid
-import kodvent.grid.Position
-import kodvent.grid.count
-import kodvent.grid.mapIndexed
-import kodvent.grid.toMutableGrid
+import kodvent.grid.*
+import kodvent.grid.Direction.*
 
 class Day09 {
     private val pipes = mapOf(
