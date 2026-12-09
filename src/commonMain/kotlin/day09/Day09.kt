@@ -49,53 +49,36 @@ class Day09 {
                         val top = grid.getOrDefault(Position(x, y - 1), OBSTRUCTION)
                         val bottom = grid.getOrDefault(Position(x, y + 1), OBSTRUCTION)
 
-                        if (left.hasRightConnector() && right.hasLeftConnector() ||
-                            top != '.' && !top.hasBottomConnector() &&
-                            bottom != '.' && !bottom.hasTopConnector()
-                        ) {
-                            grid[x, y] = '-'
-                            modified = true
+                        var currentModified = true
+                        when {
+                            left.hasRightConnector() && right.hasLeftConnector() ||
+                                    top != '.' && !top.hasBottomConnector() &&
+                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = '-'
+
+                            top.hasBottomConnector() && bottom.hasTopConnector() ||
+                                    left != '.' && !left.hasRightConnector() &&
+                                    right != '.' && !right.hasLeftConnector() -> grid[x, y] = '|'
+
+                            left.hasRightConnector() && top.hasBottomConnector() ||
+                                    right != '.' && !right.hasLeftConnector() &&
+                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = 'J'
+
+                            left.hasRightConnector() && bottom.hasTopConnector() ||
+                                    right != '.' && !right.hasLeftConnector() &&
+                                    top != '.' && !top.hasBottomConnector() -> grid[x, y] = '7'
+
+                            right.hasLeftConnector() && top.hasBottomConnector() ||
+                                    left != '.' && !left.hasRightConnector() &&
+                                    bottom != '.' && !bottom.hasTopConnector() -> grid[x, y] = 'L'
+
+                            right.hasLeftConnector() && bottom.hasTopConnector() ||
+                                    left != '.' && !left.hasRightConnector() &&
+                                    top != '.' && !top.hasBottomConnector() -> grid[x, y] = 'F'
+
+                            else -> currentModified = false
                         }
 
-                        if (top.hasBottomConnector() && bottom.hasTopConnector() ||
-                            left != '.' && !left.hasRightConnector() &&
-                            right != '.' && !right.hasLeftConnector()
-                        ) {
-                            grid[x, y] = '|'
-                            modified = true
-                        }
-
-                        if (left.hasRightConnector() && top.hasBottomConnector() ||
-                            right != '.' && !right.hasLeftConnector() &&
-                            bottom != '.' && !bottom.hasTopConnector()
-                        ) {
-                            grid[x, y] = 'J'
-                            modified = true
-                        }
-
-                        if (left.hasRightConnector() && bottom.hasTopConnector() ||
-                            right != '.' && !right.hasLeftConnector() &&
-                            top != '.' && !top.hasBottomConnector()
-                        ) {
-                            grid[x, y] = '7'
-                            modified = true
-                        }
-
-                        if (right.hasLeftConnector() && top.hasBottomConnector() ||
-                            left != '.' && !left.hasRightConnector() &&
-                            bottom != '.' && !bottom.hasTopConnector()
-                        ) {
-                            grid[x, y] = 'L'
-                            modified = true
-                        }
-
-                        if (right.hasLeftConnector() && bottom.hasTopConnector() ||
-                            left != '.' && !left.hasRightConnector() &&
-                            top != '.' && !top.hasBottomConnector()
-                        ) {
-                            grid[x, y] = 'F'
-                            modified = true
-                        }
+                        modified = modified || currentModified
                     }
                 }
             }
