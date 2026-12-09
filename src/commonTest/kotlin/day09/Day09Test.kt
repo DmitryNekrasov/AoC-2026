@@ -28,6 +28,7 @@ class Day09Test {
     fun testPart1WithFullData() {
         val grid = readInput("Day${DAY}.txt")
         val result = solution.part1(grid)
+        assertEquals(7983854902L, result)
         println("Part 1 result = $result")
     }
 
@@ -35,7 +36,7 @@ class Day09Test {
     fun testPart2WithTestData() {
         val grid = readInput("Day${DAY}_test01.txt")
         val result = solution.part2(grid)
-        assertEquals(0, result)
+        assertEquals(2663193L, result)
     }
 
     @Test

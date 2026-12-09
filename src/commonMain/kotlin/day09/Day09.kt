@@ -1,6 +1,7 @@
 package day09
 
 import kodvent.grid.Grid
+import kodvent.grid.MutableGrid
 import kodvent.grid.Position
 import kodvent.grid.toMutableGrid
 
@@ -48,8 +49,8 @@ class Day09 {
         return result
     }
 
-    fun part1(inputGrid: Grid<Char>): Long {
-        val grid = inputGrid.toMutableGrid()
+    private fun Grid<Char>.fillGridUniquely(): MutableGrid<Char> {
+        val grid = toMutableGrid()
         do {
             var modified = false
             for (x in 0..<grid.width) {
@@ -94,7 +95,11 @@ class Day09 {
                 }
             }
         } while (modified)
+        return grid
+    }
 
+    fun part1(inputGrid: Grid<Char>): Long {
+        val grid = inputGrid.fillGridUniquely()
         return grid.calculateTime()
     }
 
