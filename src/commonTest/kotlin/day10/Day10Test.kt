@@ -37,7 +37,7 @@ class Day10Test {
     fun testPart2WithTestData() {
         val grids = readInput("Day${DAY}_test01.txt")
         val result = solution.part2(grids)
-        assertEquals(0L, result)
+        assertEquals(11424L, result)
     }
 
     @Test
