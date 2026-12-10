@@ -1,5 +1,8 @@
 package day10
 
+import kodvent.grid.Grid
+import kodvent.grid.toGrid
+import kodvent.input.sections
 import readLines
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -11,35 +14,36 @@ class Day10Test {
         val solution = Day10()
     }
 
-    private fun readInput(fileName: String): List<String> {
-        return readLines("src/commonTest/kotlin/day$DAY/$fileName")
+    private fun readInput(fileName: String): List<Grid<Char>> {
+        val grids = readLines("src/commonTest/kotlin/day$DAY/$fileName").sections().map { it.toGrid() }
+        return grids
     }
 
     @Test
     fun testPart1WithTestData() {
-        val input = readInput("Day${DAY}_test01.txt")
-        val result = solution.part1(input)
-        assertEquals(0, result)
+        val grids = readInput("Day${DAY}_test01.txt")
+        val result = solution.part1(grids)
+        assertEquals(48384L, result)
     }
 
     @Test
     fun testPart1WithFullData() {
-        val input = readInput("Day${DAY}.txt")
-        val result = solution.part1(input)
+        val grids = readInput("Day${DAY}.txt")
+        val result = solution.part1(grids)
         println("Part 1 result = $result")
     }
 
     @Test
     fun testPart2WithTestData() {
-        val input = readInput("Day${DAY}_test01.txt")
-        val result = solution.part2(input)
-        assertEquals(0, result)
+        val grids = readInput("Day${DAY}_test01.txt")
+        val result = solution.part2(grids)
+        assertEquals(0L, result)
     }
 
     @Test
     fun testPart2WithFullData() {
-        val input = readInput("Day${DAY}.txt")
-        val result = solution.part2(input)
+        val grids = readInput("Day${DAY}.txt")
+        val result = solution.part2(grids)
         println("Part 2 result = $result")
     }
 }
