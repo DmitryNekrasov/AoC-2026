@@ -1,11 +1,11 @@
 package day12
 
 class Day12 {
-    fun part1(input: List<String>): Int {
-        return input.size
+    fun part1(rooms: List<Room>): Long {
+        return rooms.size.toLong()
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size * 10
+    fun part2(rooms: List<Room>): Long {
+        return rooms.size * 10L
     }
 }
