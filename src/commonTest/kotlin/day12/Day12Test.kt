@@ -13,12 +13,11 @@ class Day12Test {
         val solution = Day12()
     }
 
-    private fun readInput(fileName: String): List<Room> {
+    private fun readInput(fileName: String): Map<Char, Room> {
         val blocks = readLines("src/commonTest/kotlin/day$DAY/$fileName").sections()
-        val rooms = mutableListOf<Room>()
+        val rooms = mutableMapOf<Char, Room>()
         for (i in 0..<blocks.lastIndex step 3) {
-            rooms += Room(
-                name = blocks[i][0][blocks[i][0].lastIndex - 2],
+            rooms[blocks[i][0][blocks[i][0].lastIndex - 2]] = Room(
                 recursive = blocks[i + 1].toGrid(),
                 mundane = blocks[i + 2].toGrid()
             )
