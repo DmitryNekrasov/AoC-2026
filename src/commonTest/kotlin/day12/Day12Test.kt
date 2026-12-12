@@ -26,30 +26,16 @@ class Day12Test {
     }
 
     @Test
-    fun testPart1WithTestData() {
+    fun testWithTestData() {
         val rooms = readInput("Day${DAY}_test01.txt")
         val result = solution.part1(rooms)
         assertEquals(19472200L, result)
     }
 
     @Test
-    fun testPart1WithFullData() {
+    fun testWithFullData() {
         val rooms = readInput("Day${DAY}.txt")
         val result = solution.part1(rooms)
         println("Part 1 result = $result")
-    }
-
-    @Test
-    fun testPart2WithTestData() {
-        val rooms = readInput("Day${DAY}_test01.txt")
-        val result = solution.part2(rooms)
-        assertEquals(0, result)
-    }
-
-    @Test
-    fun testPart2WithFullData() {
-        val rooms = readInput("Day${DAY}.txt")
-        val result = solution.part2(rooms)
-        println("Part 2 result = $result")
     }
 }
